@@ -1,5 +1,6 @@
 'use client'
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -84,7 +85,7 @@ const Home = () => {
               </BlurFade>
               <BlurFade delay={0.43}>
                 <Button variant="outline" className="rounded-full text-neutral-300">
-                  Связаться
+                  <Link href='/whoami'>Связаться</Link>
                 </Button>
               </BlurFade>
             </div>

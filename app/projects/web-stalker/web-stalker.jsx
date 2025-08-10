@@ -1,45 +1,13 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 import { AnimatedSpan, Terminal, TypingAnimation } from '@/components/magicui/terminal';
 import { AnimatedBeamMultipleOutputDemo } from './beam';
 
 export function WebStalker() {
-	const [isVisible, setIsVisible] = useState(false);
 	const terminalRef = useRef(null);
-
-	// Debug: Log the ref to ensure it's a valid RefObject
-	useEffect(() => {
-		console.log('terminalRef:', terminalRef);
-	}, []);
-
-	useEffect(() => {
-		if (!terminalRef.current) {
-			console.warn('terminalRef.current is null, skipping IntersectionObserver');
-			return;
-		}
-
-		const observer = new IntersectionObserver(
-			(entries) => {
-				if (entries[0].isIntersecting) {
-					console.log('Terminal is visible, starting animation');
-					setIsVisible(true);
-					observer.disconnect();
-				}
-			},
-			{ threshold: 0.1 }
-		);
-
-		observer.observe(terminalRef.current);
-
-		return () => {
-			if (terminalRef.current) {
-				observer.unobserve(terminalRef.current);
-			}
-		};
-	}, []);
 
 	return (
 		<>
@@ -82,39 +50,35 @@ export function WebStalker() {
 					</div>
 					<div ref={terminalRef} className="w-full">
 						<Terminal className="w-full max-w-2xl mx-auto rounded-lg shadow-lg">
-							{isVisible && (
-								<>
-									<TypingAnimation>&gt; python3 web-stalker.py https://coree.space</TypingAnimation>
-									<AnimatedSpan delay={3000} className="text-green-500">
-										<span>[INFO] Starting scan for coree.space</span>
-									</AnimatedSpan>
-									<AnimatedSpan delay={4500} className="text-green-500">
-										<span>[INFO] Fetching content from coree.space</span>
-									</AnimatedSpan>
-									<AnimatedSpan delay={5500} className="text-green-500">
-										<span>[SUCCESS] Web Server: Nginx</span>
-									</AnimatedSpan>
-									<AnimatedSpan delay={6500} className="text-green-500">
-										<span>[SUCCESS] Frontend Next.js</span>
-									</AnimatedSpan>
-									<AnimatedSpan delay={7500} className="text-green-500">
-										<span>[SUCCESS] Frontend React</span>
-									</AnimatedSpan>
-									<AnimatedSpan delay={8500} className="text-blue-500">
-										<span>ℹ Scan info:</span>
-										<span className="pl-2">- Frontend: Next.js</span>
-										<span className="pl-2">- Web Server: Nginx</span>
-									</AnimatedSpan>
-									<TypingAnimation delay={9500} className="text-muted-foreground">
-										Success! Scan complete.
-									</TypingAnimation>
-								</>
-							)}
+							{/* Анимация теперь всегда показывается */}
+							<TypingAnimation>&gt; python3 web-stalker.py https://coree.space</TypingAnimation>
+							<AnimatedSpan delay={3000} className="text-green-500">
+								<span>[INFO] Starting scan for coree.space</span>
+							</AnimatedSpan>
+							<AnimatedSpan delay={4500} className="text-green-500">
+								<span>[INFO] Fetching content from coree.space</span>
+							</AnimatedSpan>
+							<AnimatedSpan delay={5500} className="text-green-500">
+								<span>[SUCCESS] Web Server: Nginx</span>
+							</AnimatedSpan>
+							<AnimatedSpan delay={6500} className="text-green-500">
+								<span>[SUCCESS] Frontend Next.js</span>
+							</AnimatedSpan>
+							<AnimatedSpan delay={7500} className="text-green-500">
+								<span>[SUCCESS] Frontend React</span>
+							</AnimatedSpan>
+							<AnimatedSpan delay={8500} className="text-blue-500">
+								<span>ℹ Scan info:</span>
+								<span className="pl-2">- Frontend: Next.js</span>
+								<span className="pl-2">- Web Server: Nginx</span>
+							</AnimatedSpan>
+							<TypingAnimation delay={9500} className="text-muted-foreground">
+								Success! Scan complete.
+							</TypingAnimation>
 						</Terminal>
 					</div>
 				</div>
 				<div className='h-screen'>
-					<AnimatedBeamMultipleOutputDemo />
 				</div>
 			</section>
 		</>
